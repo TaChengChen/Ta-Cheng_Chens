@@ -482,3 +482,111 @@ body {
         margin-bottom: 0;
     }
 }
+
+/* 🎯 期刊論文、研究計畫列表 */
+.sidebar nav ul li a[aria-current="page"] {
+    background: #34495e;
+}
+
+.records {
+    padding: 1.5rem;
+}
+
+.records__title {
+    font-size: 1.8rem;
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.records__note {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.records__note a {
+    color: #1f5f99;
+}
+
+.records__table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    line-height: 1.5;
+}
+
+.records__table th {
+    background: #2c3e50;
+    color: white;
+    padding: 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.records__table td {
+    padding: 12px;
+    color: #333;
+    vertical-align: top;
+    border-bottom: 1px solid #ccc;
+    overflow-wrap: break-word;
+}
+
+.records__table tbody tr:nth-child(odd) {
+    background: #f9f9f9;
+}
+
+.records__table .records__name {
+    width: 30%;
+    color: #2c3e50;
+    font-weight: bold;
+}
+
+.records__nowrap {
+    white-space: nowrap;
+}
+
+.records__table .records__amount {
+    text-align: right;
+}
+
+/* 🎯 平板與手機版：每筆資料改為直向排列 */
+@media (max-width: 1024px) {
+    .records {
+        padding: 1.5rem 1rem;
+    }
+
+    .records__table thead {
+        display: none;
+    }
+
+    .records__table,
+    .records__table tbody,
+    .records__table tr,
+    .records__table td,
+    .records__table .records__name {
+        display: block;
+        width: 100%;
+    }
+
+    .records__table tr {
+        padding: 12px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .records__table td {
+        padding: 2px 0;
+        border-bottom: none;
+    }
+
+    .records__table td::before {
+        content: attr(data-label) "：";
+        color: #666;
+        font-weight: normal;
+    }
+
+    .records__table .records__amount {
+        text-align: left;
+    }
+}
